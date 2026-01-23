@@ -36,4 +36,12 @@ class DashboardController extends Controller
     {
         return  view('users.profil');
     }
+
+    //Affichage des paramètres utilisateur
+    public function settings()
+    {
+        return view('users.settings');
+    }
+
+    
 }

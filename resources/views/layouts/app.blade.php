@@ -351,7 +351,7 @@
             </div>
             
             <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
-                <p>&copy; 2023 BusConnect. Tous droits réservés. | Conçu avec <i class="fas fa-heart text-red-500 mx-1"></i> pour révolutionner le transport en bus.</p>
+                <p>&copy;  {{ date('Y') }} BusConnect. Tous droits réservés. | Conçu avec <i class="fas fa-heart text-red-500 mx-1"></i> pour révolutionner le transport en bus.</p>
             </div>
         </div>
     </footer>

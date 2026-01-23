@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\User\DashboardController;
 use Illuminate\Support\Facades\Route;
@@ -24,3 +25,10 @@ Route::get('/users/historiques', [DashboardController::class, 'historiques'])->n
 Route::get('/users/destinations', [DashboardController::class, 'destinations'])->name('users.destinations');
 Route::get('/users/billet', [DashboardController::class, 'billet'])->name('users.billet');
 Route::get('/users/profil', [DashboardController::class, 'profil'])->name('users.profil');
+Route::get('/users/settings', [DashboardController::class, 'settings'])->name('users.settings');
+
+// Admin::routes();
+Route::get('/admins/dashboard', [AdminDashboardController::class, 'admin'])->name('admins.dashboard');
+Route::get('/admins/destinations', [AdminDashboardController::class, 'destinations'])->name('admins.destinations');
+Route::get('/admins/users', [AdminDashboardController::class, 'users'])->name('admins.users');
+Route::get('/admins/reservations', [AdminDashboardController::class, 'reservations'])->name('admins.reservations');
