@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class DashboardController extends Controller
+{
+    //Affichage du tableau de bord utilisateur
+    public function index()
+    {
+        return view('users.index');
+    }
+
+    //Affichage des destinations utilisateur
+    public function destinations()
+    {
+        return view('users.destinations');
+    }
+
+    //Affichage de l'historique des réservations utilisateur
+    public function historiques()
+    {
+        return view('users.historiques');
+    }
+
+    //Affichage du billet utilisateur
+    public function billet()
+    {
+        return view('users.billet');
+    }
+
+    //Affichage du profil utilisateur
+    public function profil()
+    {
+        return  view('users.profil');
+    }
+}

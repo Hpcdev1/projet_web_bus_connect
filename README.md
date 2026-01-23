@@ -1,1 +1,3 @@
-# projet_web_bus_connect
+# Projet Web Bus Connect
+
+Application web de réservation de billets de bus développée avec Laravel.
