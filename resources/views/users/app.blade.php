@@ -312,7 +312,7 @@
         <div class="sidebar-overlay" id="sidebar-overlay"></div>
         
         <!-- Sidebar Navigation -->
-        <aside class="sidebar" id="sidebar">
+        <aside class="sidebar  bg-gray-900 text-white shadow-xl" id="sidebar">
             <!-- Logo -->
             <div class="p-6 border-b border-gray-200">
                 <div class="flex items-center space-x-3">
@@ -370,6 +370,8 @@
                 </ul>
             </nav>
             
+
+            
             <!-- Promotion Banner -->
             <div class="mt-auto mx-4 mb-6">
                 <div class="bg-gradient-to-r from-blue-500 to-green-500 rounded-2xl p-4 text-white">
@@ -384,6 +386,20 @@
                     </div>
                 </div>
             </div>
+
+            <!--- Déconnexion --->
+                <div class="mb-8 mt-auto mx-4">
+                    <div class="space-y-1">
+                        <form action="{{ route('users.logout') }}" method="post">
+                            @csrf
+                            <button class="flex items-center space-x-3 p-3 w-full rounded-lg bg-red-500 hover:bg-red-800">
+                                <i class="fas fa-sign-out-alt text-white w-5"></i>
+                                <span>Déconnexion</span>
+                            </button>
+                        </form>
+                        
+                    </div>
+                </div>
         </aside>
 
         <!-- Main Content Area -->

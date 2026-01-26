@@ -13,11 +13,7 @@ class DashboardController extends Controller
         return view('admins.dashboard');   
     }
 
-    //Affichage des destinations administrateur
-    public function destinations()
-    {
-        return view('admins.destinations');
-    }
+    
 
     //Affichage des utilisateurs administrateur
     public function users()
@@ -29,5 +25,13 @@ class DashboardController extends Controller
     public function reservations()
     {
         return view('admins.reservations');
+    }
+    //Déconnexion administrateur
+    public function logout(Request $request)
+    {
+        auth()->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login');
     }
 }

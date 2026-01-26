@@ -255,15 +255,13 @@
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
-
-
     <!-- Page principale -->
     <main class="min-h-screen flex flex-col lg:flex-row">
         <!-- Colonne gauche : Formulaire d'inscription -->
         <div class="lg:w-1/2 p-6 md:p-12 flex items-center justify-center">
             <div class="w-full max-w-md fade-in">
                 <div class="mb-8">
-                    <a href="#" class="inline-flex items-center text-blue-600 hover:text-blue-800 mb-6">
+                    <a href="{{ route('home') }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 mb-6">
                         <i class="fas fa-arrow-left mr-2"></i>
                         Retour à l'accueil
                     </a>
@@ -292,20 +290,58 @@
                     </div>
                     
                     <!-- Formulaire d'inscription -->
-                    <form id="signup-form" class="space-y-6">
+                    <form id="signup-form" class="space-y-6" action="{{ route('register.post') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <!-- Message de succès  -->
+                        @if (session('success'))
+                            <div class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-green-800">
+                                {{ session('success') }}
+                            </div>
+                        @endif
+
+                        @if ($errors->any())
+                            <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800">
+                                <ul class="mb-0 list-disc list-inside">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+
                         <!-- Champ Nom et Prénom -->
                         <div>
                             <label class="block text-gray-700 font-medium mb-2" for="fullname">
-                                Nom et prénom <span class="text-red-500">*</span>
+                                Nom  <span class="text-red-500">*</span>
                             </label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <i class="fas fa-user text-gray-400"></i>
                                 </div>
-                                <input type="text" id="fullname" name="fullname" 
-                                       class="form-input w-full pl-10 pr-4 py-3 rounded-lg focus:outline-none"
-                                       placeholder="Jean Dupont"
-                                       required>
+                                <input type="text" id="fullname" name="first_name" 
+                                        class="form-input w-full pl-10 pr-4 py-3 rounded-lg focus:outline-none"
+                                        placeholder="Jean Dupont"
+                                        required>
+                            </div>
+                            <div class="text-sm text-red-500 mt-1 hidden" id="fullname-error">
+                                Veuillez entrer votre nom complet
+                            </div>
+                        </div>
+
+                        <!-- Champ Prénom -->
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2" for="fullname">
+                                Prénom <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-user text-gray-400"></i>
+                                </div>
+                                <input type="text" id="fullname" name="last_name" 
+                                        class="form-input w-full pl-10 pr-4 py-3 rounded-lg focus:outline-none"
+                                        placeholder="Jean Dupont"
+                                        required>
                             </div>
                             <div class="text-sm text-red-500 mt-1 hidden" id="fullname-error">
                                 Veuillez entrer votre nom complet
@@ -322,7 +358,7 @@
                                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                         <i class="fas fa-flag text-gray-400"></i>
                                     </div>
-                                    <select id="country-code" name="country-code" 
+                                    <select id="country-code" name="country_code" 
                                             class="form-input w-full pl-10 pr-8 py-3 rounded-lg focus:outline-none country-select">
                                         <option value="+225">🇨🇮 +225</option>
                                         <option value="+221">🇸🇳 +221</option>
@@ -336,9 +372,9 @@
                                 </div>
                                 <div class="flex-1">
                                     <input type="tel" id="phone" name="phone" 
-                                           class="form-input w-full px-4 py-3 rounded-lg focus:outline-none"
-                                           placeholder="07 12 34 56 78"
-                                           required>
+                                            class="form-input w-full px-4 py-3 rounded-lg focus:outline-none"
+                                            placeholder="07 12 34 56 78"
+                                            required>
                                 </div>
                             </div>
                             <div class="text-sm text-red-500 mt-1 hidden" id="phone-error">
@@ -375,9 +411,9 @@
                                     <i class="fas fa-lock text-gray-400"></i>
                                 </div>
                                 <input type="password" id="password" name="password" 
-                                       class="form-input w-full pl-10 pr-12 py-3 rounded-lg focus:outline-none"
-                                       placeholder="Créez un mot de passe sécurisé"
-                                       required>
+                                        class="form-input w-full pl-10 pr-12 py-3 rounded-lg focus:outline-none"
+                                        placeholder="Créez un mot de passe sécurisé"
+                                        required>
                                 <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
                                     <i class="fas fa-eye password-toggle text-gray-400" id="toggle-password"></i>
                                 </div>
@@ -396,8 +432,8 @@
                         <!-- Conditions générales -->
                         <div class="flex items-start">
                             <input type="checkbox" id="terms" name="terms" 
-                                   class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 mr-3 mt-1"
-                                   required>
+                                    class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 mr-3 mt-1"
+                                    required>
                             <label for="terms" class="text-gray-700 text-sm">
                                 J'accepte les 
                                 <a href="#" class="text-blue-600 hover:text-blue-800">conditions générales</a>
@@ -430,46 +466,16 @@
                             Continuer avec Google
                         </button>
                         
-                        <!-- Message de sécurité -->
-                        <div class="pt-6 border-t border-gray-200">
-                            <div class="flex flex-wrap items-center justify-center mb-4">
-                                <span class="security-badge">
-                                    <i class="fas fa-shield-alt text-green-500 mr-2"></i>
-                                    Données sécurisées
-                                </span>
-                                <span class="security-badge">
-                                    <i class="fas fa-lock text-blue-500 mr-2"></i>
-                                    Cryptage SSL
-                                </span>
-                                <span class="security-badge">
-                                    <i class="fas fa-user-shield text-purple-500 mr-2"></i>
-                                    Vie privée protégée
-                                </span>
-                            </div>
-                            <p class="text-xs text-gray-500 text-center">
-                                Vos informations sont cryptées et ne seront jamais partagées sans votre consentement.
-                            </p>
-                        </div>
+
                     </form>
                     
-                    <!-- Message de succès (caché par défaut) -->
-                    <div id="success-message" class="hidden success-message mt-6 p-6 bg-green-50 border border-green-200 rounded-2xl">
-                        <div class="flex items-center">
-                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
-                                <i class="fas fa-check text-green-600 text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-gray-800">Compte créé avec succès !</h4>
-                                <p class="text-gray-700 mt-1">Vérifiez votre email pour activer votre compte...</p>
-                            </div>
-                        </div>
-                    </div>
+                    
                     
                     <!-- Lien de connexion -->
                     <div class="mt-8 pt-6 border-t border-gray-200 text-center">
                         <p class="text-gray-700">
                             Vous avez déjà un compte ?
-                            <a href="#" class="text-blue-600 hover:text-blue-800 font-medium ml-1">
+                            <a href="{{ route('login') }}" class="text-blue-600 hover:text-blue-800 font-medium ml-1">
                                 Se connecter
                             </a>
                         </p>
@@ -477,30 +483,7 @@
                 </div>
                 
                 <!-- Avantages du compte -->
-                <div class="mt-8 grid grid-cols-2 gap-4">
-                    <div class="bg-white p-4 rounded-xl shadow-sm">
-                        <div class="flex items-center">
-                            <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center mr-3">
-                                <i class="fas fa-bolt text-blue-600"></i>
-                            </div>
-                            <div>
-                                <p class="font-medium text-gray-800">Réservation rapide</p>
-                                <p class="text-xs text-gray-600">Enregistrez vos données</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-white p-4 rounded-xl shadow-sm">
-                        <div class="flex items-center">
-                            <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center mr-3">
-                                <i class="fas fa-percentage text-green-600"></i>
-                            </div>
-                            <div>
-                                <p class="font-medium text-gray-800">Réductions</p>
-                                <p class="text-xs text-gray-600">Promotions exclusives</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                
             </div>
         </div>
         

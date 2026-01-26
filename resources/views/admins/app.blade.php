@@ -174,7 +174,7 @@
                 <div class="mb-8">
                     <p class="text-xs uppercase text-gray-500 font-semibold mb-3">Tableau de bord</p>
                     <div class="space-y-1">
-                        <a href="{{ route('admins.destinations') }}" class="flex items-center space-x-3 p-3 rounded-lg active-menu">
+                        <a href="{{ route('admins.destinations.index') }}" class="flex items-center space-x-3 p-3 rounded-lg active-menu">
                             <i class="fas fa-tachometer-alt text-blue-400 w-5"></i>
                             <span class="font-medium">Vue d'ensemble</span>
                         </a>
@@ -184,7 +184,7 @@
                 <div class="mb-8">
                     <p class="text-xs uppercase text-gray-500 font-semibold mb-3">Gestion</p>
                     <div class="space-y-1">
-                        <a href="{{ route('admins.destinations') }}" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 transition-colors">
+                        <a href="{{ route('admins.destinations.index') }}" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 transition-colors">
                             <i class="fas fa-route text-gray-400 w-5"></i>
                             <span>Destinations</span>
                         </a>
@@ -215,12 +215,16 @@
                         </a>
                     </div>
                 </div>
-                
-                <div class="mt-10 p-4 bg-gray-800 rounded-lg">
-                    <p class="text-sm font-medium mb-2">Statut du système</p>
-                    <div class="flex items-center">
-                        <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                        <p class="text-sm text-gray-300">Tous les services fonctionnent</p>
+                <!--- Déconnexion --->
+                <div class="mb-8">
+                    <div class="space-y-1">
+                        <form action="{{ route('admins.logout') }}" method="post">
+                            @csrf
+                            <button class="flex items-center space-x-3 p-3 w-full rounded-lg bg-red-500 hover:bg-red-800">
+                                <i class="fas fa-sign-out-alt text-white w-5"></i>
+                                <span>Déconnexion</span>
+                            </button>
+                        </form>
                     </div>
                 </div>
             </nav>
@@ -399,8 +403,12 @@
         <main>
             @yield('content')
         </main>
-
-
+        <br>
+        <footer class="bg-dark text-white py-5 mt-auto">
+        <div class="container text-center">
+            <h4>Footer toujours visible</h4>
+            <p>Année : {{ now()->year }}</p>
+        </div>
     
         <script>
         // Données simulées

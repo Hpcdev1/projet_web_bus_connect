@@ -236,7 +236,7 @@
         <div class="lg:w-1/2 p-6 md:p-12 flex items-center justify-center">
             <div class="w-full max-w-md fade-in">
                 <div class="mb-8">
-                    <a href="#" class="inline-flex items-center text-blue-600 hover:text-blue-800 mb-6">
+                    <a href="{{ route('home') }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 mb-6">
                         <i class="fas fa-arrow-left mr-2"></i>
                         Retour à l'accueil
                     </a>
@@ -265,7 +265,25 @@
                     </div>
                     
                     <!-- Formulaire de connexion -->
-                    <form id="login-form" class="space-y-6">
+                    <form id="login-form" class="space-y-6" action="{{ route('login.post') }}" method="POST">
+                        @csrf
+                            <!-- Message de succès  -->
+                            @if (session('success'))
+                                <div class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-green-800">
+                                    {{ session('success') }}
+                                </div>
+                            @endif
+
+                            @if ($errors->any())
+                                <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800">
+                                    <ul class="mb-0 list-disc list-inside">
+                                        @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+
                         <!-- Champ Email -->
                         <div>
                             <label class="block text-gray-700 font-medium mb-2" for="email">
@@ -276,9 +294,9 @@
                                     <i class="fas fa-envelope text-gray-400"></i>
                                 </div>
                                 <input type="email" id="email" name="email" 
-                                       class="form-input w-full pl-10 pr-4 py-3 rounded-lg focus:outline-none"
-                                       placeholder="votre@email.com"
-                                       required>
+                                        class="form-input w-full pl-10 pr-4 py-3 rounded-lg focus:outline-none"
+                                        placeholder="votre@email.com"
+                                        required>
                             </div>
                             <div class="text-sm text-red-500 mt-1 hidden" id="email-error">
                                 Veuillez entrer une adresse email valide
@@ -363,24 +381,12 @@
                         </div>
                     </form>
                     
-                    <!-- Message de succès (caché par défaut) -->
-                    <div id="success-message" class="hidden success-message mt-6 p-6 bg-green-50 border border-green-200 rounded-2xl">
-                        <div class="flex items-center">
-                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
-                                <i class="fas fa-check text-green-600 text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-gray-800">Connexion réussie !</h4>
-                                <p class="text-gray-700 mt-1">Redirection vers votre espace personnel...</p>
-                            </div>
-                        </div>
-                    </div>
-                    
+
                     <!-- Lien d'inscription -->
                     <div class="mt-8 pt-6 border-t border-gray-200 text-center">
                         <p class="text-gray-700">
                             Vous n'avez pas encore de compte ?
-                            <a href="#" class="text-blue-600 hover:text-blue-800 font-medium ml-1">
+                            <a href="{{ route('register') }}" class="text-blue-600 hover:text-blue-800 font-medium ml-1">
                                 Créer un compte
                             </a>
                         </p>
