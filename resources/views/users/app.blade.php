@@ -337,32 +337,32 @@
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('users.destinations') }}" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-50 transition">
+                        <a href="{{ route('users.destinations') }}" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:text-gray-900 hover:bg-gray-50 transition">
                             <i class="fas fa-map-marked-alt text-gray-500 w-5"></i>
                             <span class="font-medium">Destinations</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('users.historiques') }}" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-50 transition">
+                        <a href="{{ route('users.historiques') }}" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:text-gray-900 hover:bg-gray-50 transition">
                             <i class="fas fa-history text-gray-500 w-5"></i>
                             <span class="font-medium">Historique</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('users.billet') }}" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-50 transition">
+                        <a href="{{ route('users.billet') }}" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:text-gray-900 hover:bg-gray-50 transition">
                             <i class="fas fa-ticket-alt text-gray-500 w-5"></i>
                             <span class="font-medium">Mes billets</span>
                             <span class="ml-auto bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">2</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-50 transition">
+                        <a href="#" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:text-gray-900 hover:bg-gray-50 transition">
                             <i class="fas fa-user text-gray-500 w-5"></i>
                             <span class="font-medium">Mon profil</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-50 transition">
+                        <a href="#" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:text-gray-900 hover:bg-gray-50 transition">
                             <i class="fas fa-cog text-gray-500 w-5"></i>
                             <span class="font-medium">Paramètres</span>
                         </a>
@@ -401,6 +401,49 @@
                     </div>
                 </div>
         </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="sticky top-0 z-30 bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <!-- Left: Menu toggle & Search -->
+                    <div class="flex items-center space-x-4">
+                        <button id="menu-toggle" class="lg:hidden text-gray-700">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                        
+                        <!-- Search -->
+                        <div class="relative">
+                            <div class="flex items-center bg-gray-100 rounded-xl px-4 py-2 w-64 md:w-80">
+                                <i class="fas fa-search text-gray-400 mr-3"></i>
+                                <input type="text" placeholder="Rechercher une destination..." 
+                                       class="bg-transparent outline-none w-full" id="search-destination">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Notifications & Profile -->
+                    <div class="flex items-center space-x-6">
+                        <!-- Notification Bell -->
+                        <div class="relative">
+                            <button id="notification-btn" class="text-gray-700 hover:text-blue-600 transition">
+                                <i class="fas fa-bell text-xl"></i>
+                            </button>
+                            <div class="notification-badge">2</div>
+                        </div>
+                        
+                        <!-- Profile -->
+                        <div class="relative">
+                            <button id="profile-btn" class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-green-500 flex items-center justify-center">
+                                    <span class="text-white font-bold">MK</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
 
         <!-- Main Content Area -->
             @yield('content')  

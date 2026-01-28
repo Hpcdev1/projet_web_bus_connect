@@ -32,7 +32,7 @@
                                         <p class="text-center">Aucune destination disponible.</p>
                                     @else
                                         @foreach ($destinations as $destination)
-                                            <tr>
+                                            <tr class="border-b hover:bg-gray-50">
                                                 <td class="py-3 px-4">
                                                     <p class="font-medium">{{ $destination->ville_depart }} → {{ $destination->ville_arrivee }}</p>
                                                     <p class="text-xs text-gray-500">Bus • {{ $destination->duree }}h</p>
@@ -56,9 +56,9 @@
                                                 </td>
                                                 <td class="py-3 px-4">
                                                     <div class="flex space-x-2">
-                                                        <button class="edit-destination-btn p-2 text-blue-600 hover:bg-blue-50 rounded" data-id="{{ $destination->id }}">
+                                                        <a href="{{ route('admins.destinations.edit', $destination) }}" class="edit-destination-btn p-2 text-blue-600 hover:bg-blue-50 rounded" data-id="{{ $destination->id }}">
                                                             <i class="fas fa-edit"></i>
-                                                        </button>
+                                                        </a>
 
                                                         @if($destination->status)
                                                             <form action="{{ route('admins.destinations.block', $destination) }}" method="post"
@@ -95,9 +95,7 @@
                                                     </div>
                                                 </td>
                                             </tr>
-                                            
                                         @endforeach
-                                        
                                     @endif
                                 </tbody>
                             </table>
@@ -113,7 +111,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                @endif
+                            @endif
                         </div>
                     </div>
                 </section>

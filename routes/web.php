@@ -8,9 +8,10 @@ use App\Http\Controllers\User\DashboardController;
 use App\Http\Middleware\IsAdmin;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/welcome', function () {
-    return view('welcome');
-});
+
+//Route::get('/welcome', function () {
+  //  return view('welcome');
+//});
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/destinations', [HomeController::class, 'destinations'])->name('destinations');
@@ -45,7 +46,12 @@ Route::middleware('auth')->group(function () {
 // Admin::routes();
 Route::middleware(['auth', IsAdmin::class])->group(function  () {
     Route::get('/admins/dashboard', [AdminDashboardController::class, 'admin'])->name('admins.dashboard');
+
+    // Users Routes
     Route::get('/admins/users', [AdminDashboardController::class, 'users'])->name('admins.users');
+    Route::patch('/admins/users/{id}/block', [AdminDashboardController::class, 'block'])->name('admins.users.block');
+    Route::patch('/admins/users/{id}/unblock', [AdminDashboardController::class, 'unblock'])->name('admins.users.unblock');
+
     Route::get('/admins/reservations', [AdminDashboardController::class, 'reservations'])->name('admins.reservations');
 
     // Destinations Routes();
@@ -55,6 +61,8 @@ Route::middleware(['auth', IsAdmin::class])->group(function  () {
     Route::delete('/admins/destinations/{id}/delete', [DestinationController::class, 'destroy'])->name('admins.destinations.delete');
     Route::patch('/admins/destinations/{id}/block', [DestinationController::class, 'block'])->name('admins.destinations.block');
     Route::patch('/admins/destinations/{id}/unblock', [DestinationController::class, 'unblock'])->name('admins.destinations.unblock');
+    Route::get('/admins/destinations/{id}/edit', [DestinationController::class, 'edit'])->name('admins.destinations.edit');
+    Route::put('/admins/destinations/{id}/update', [DestinationController::class, 'update'])->name('admins.destinations.update');
 
     //Déconnexion
     Route::post('admins/logout', [AdminDashboardController::class, 'logout'])->name('admins.logout');

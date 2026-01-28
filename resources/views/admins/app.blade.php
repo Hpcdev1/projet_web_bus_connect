@@ -157,7 +157,7 @@
         <div class="hidden md:flex flex-col w-64 bg-gray-900 text-white shadow-xl">
             <div class="p-6 border-b border-gray-800">
                 <!-- Logo -->
-                <div class="p-6 border-b border-gray-200">
+                <div class="  ">
                     <div class="flex items-center space-x-3">
                         <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center">
                             <i class="fas fa-bus text-white text-xl"></i>
@@ -314,44 +314,45 @@
                             </div>
                         </div>
                         
-                        <div class="hidden md:flex items-center space-x-3 border-l pl-4">
-                            <div class="text-right">
-                                <p class="font-medium">Admin Principal</p>
-                                <p class="text-xs text-gray-500">Dernière connexion: Aujourd'hui, 09:42</p>
-                            </div>
-                        </div>
                         
-                        <div class="relative">
-                            <button id="adminProfileToggle" class="flex items-center space-x-2 p-1 rounded-lg hover:bg-gray-100">
-                                <div class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
-                                    AD
-                                </div>
-                                <i class="fas fa-chevron-down text-gray-500 text-xs"></i>
-                            </button>
-                            
-                            <div id="adminProfileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border py-2 z-20">
+                        <!--- Profile Admin -->
+                        <details class="relative">
+                            <!-- Bouton -->
+                            <summary class="list-none cursor-pointer flex items-center focus:outline-none">
+                                <img src="{{ asset('images/avatar/avatar.webp') }}"
+                                    class="w-8 h-8 rounded-full"
+                                    alt="Admin">
+                            </summary>
+
+                            <!-- Dropdown -->
+                            <div class="absolute w-72 right-0 mt-2 bg-white rounded-lg shadow-lg border py-2 z-20">
                                 <div class="px-4 py-2 border-b">
-                                    <p class="font-medium">Administrateur</p>
+                                    <p class="font-medium">{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}</p>
+                                    <p class="text-sm text-gray-900">{{ auth()->user()->email }}</p>
                                     <p class="text-sm text-gray-500">Niveau d'accès: Complet</p>
                                 </div>
+
                                 <a href="#" class="block px-4 py-2 hover:bg-gray-100">
                                     <i class="fas fa-user-cog mr-2 text-gray-500"></i>
                                     Mon profil admin
                                 </a>
+
                                 <a href="#" class="block px-4 py-2 hover:bg-gray-100">
                                     <i class="fas fa-cog mr-2 text-gray-500"></i>
                                     Paramètres système
                                 </a>
+
                                 <div class="border-t my-2"></div>
+
                                 <a href="#" class="block px-4 py-2 hover:bg-gray-100 text-red-600">
                                     <i class="fas fa-sign-out-alt mr-2"></i>
                                     Déconnexion
                                 </a>
                             </div>
-                        </div>
+                        </details>
+
                     </div>
                 </div>
-                
             </header>
             
             <!-- Mobile Sidebar -->
@@ -445,8 +446,6 @@
         const mobileSidebar = document.getElementById('mobileSidebar');
         const closeMenu = document.getElementById('closeMenu');
         const sidebarOverlay = document.getElementById('sidebarOverlay');
-        const adminProfileToggle = document.getElementById('adminProfileToggle');
-        const adminProfileMenu = document.getElementById('adminProfileMenu');
         const destinationModal = document.getElementById('destinationModal');
         const confirmationModal = document.getElementById('confirmationModal');
         const successNotification = document.getElementById('successNotification');
@@ -491,17 +490,23 @@
                 mobileSidebar.classList.add('hidden');
             });
             
-            // Menu profil admin
-            adminProfileToggle.addEventListener('click', function() {
+            // Ouvrir / fermer le menu
+            adminProfileToggle.addEventListener('click', function (event) {
+                event.stopPropagation(); // ⛔ empêche la fermeture immédiate
                 adminProfileMenu.classList.toggle('hidden');
             });
-            
-            // Fermer le menu profil en cliquant en dehors
-            document.addEventListener('click', function(e) {
-                if (!adminProfileToggle.contains(e.target) && !adminProfileMenu.contains(e.target)) {
-                    adminProfileMenu.classList.add('hidden');
-                }
+
+            // Empêcher le clic dans le menu de le fermer
+            adminProfileMenu.addEventListener('click', function (event) {
+                event.stopPropagation();
             });
+
+            // Fermer en cliquant à l'extérieur
+            document.addEventListener('click', function () {
+                adminProfileMenu.classList.add('hidden');
+            });
+
+        });
             
             // Ajouter une destination
             addDestinationBtn.addEventListener('click', openDestinationModal);

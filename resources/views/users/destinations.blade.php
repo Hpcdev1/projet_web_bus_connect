@@ -1,48 +1,7 @@
 @extends('users.app')
 
 @section('content')
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Top Bar -->
-            <header class="sticky top-0 z-30 bg-white border-b border-gray-200 px-6 py-4">
-                <div class="flex justify-between items-center">
-                    <!-- Left: Menu toggle & Search -->
-                    <div class="flex items-center space-x-4">
-                        <button id="menu-toggle" class="lg:hidden text-gray-700">
-                            <i class="fas fa-bars text-xl"></i>
-                        </button>
-                        
-                        <!-- Search -->
-                        <div class="relative">
-                            <div class="flex items-center bg-gray-100 rounded-xl px-4 py-2 w-64 md:w-80">
-                                <i class="fas fa-search text-gray-400 mr-3"></i>
-                                <input type="text" placeholder="Rechercher une destination..." 
-                                       class="bg-transparent outline-none w-full" id="search-destination">
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Right: Notifications & Profile -->
-                    <div class="flex items-center space-x-6">
-                        <!-- Notification Bell -->
-                        <div class="relative">
-                            <button id="notification-btn" class="text-gray-700 hover:text-blue-600 transition">
-                                <i class="fas fa-bell text-xl"></i>
-                            </button>
-                            <div class="notification-badge">2</div>
-                        </div>
-                        
-                        <!-- Profile -->
-                        <div class="relative">
-                            <button id="profile-btn" class="flex items-center space-x-3">
-                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-green-500 flex items-center justify-center">
-                                    <span class="text-white font-bold">MK</span>
-                                </div>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </header>
+        
             
             <!-- Destinations Content -->
             <div class="p-6">

@@ -4,6 +4,10 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\MailService;
+use App\Services\NotificationService;
+use Illuminate\Support\Facades\Log;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -11,6 +15,17 @@ use Illuminate\Support\Facades\Mail;
 
 class LoginController extends Controller
 {
+
+    protected MailService $mailService;
+    protected NotificationService $notificationService;
+
+
+    public function __construct(MailService $mailService, NotificationService $notificationService)
+    {
+        $this->mailService = $mailService;
+        $this->notificationService = $notificationService;
+    }
+
     // Affichage du formulaire de connexion
     public function showLoginForm()
     {
@@ -24,7 +39,7 @@ class LoginController extends Controller
     }
 
     // Traitement de l'inscription
-    public function register(Request $request)
+    public function register(Request $request, MailService $mailService)
     {
         // Validation des données du formulaire
         $request->validate([
@@ -58,8 +73,15 @@ class LoginController extends Controller
 
         Auth::login($user);
 
+        // Envoyer l'email de bienvenue et notification aux admins
+        $mailService->sendWelcomeAndNotifyAdmin($user);
+
+        // Notification aux admins
+        $this->notificationService->notifyAdminsNewUser($user);
+
+
         // Redirection après inscription réussie
-        return redirect()->back()->with('success', 'Inscription réussie !');
+        return redirect()->back()->with('success', 'Inscription réussie ! Veuillez vérifier votre email pour activer votre compte.');
     }
 
     //Traitement de la connexion
@@ -73,6 +95,13 @@ class LoginController extends Controller
 
         $credentials = $request->only('email', 'password');
 
+        //Si le compte est inactif
+        $user = User::where('email', $request->email)->first();
+        if ($user && !$user->status) {
+            return redirect()->back()->withErrors(['email' => 'Votre compte est bloqué. Veuillez contacter l\'administrateur.']);
+        }
+
+        //Traiter l'authentification
         if (Auth::attempt($credentials)) {
             // Authentification réussie
             switch (Auth::user()->role) {

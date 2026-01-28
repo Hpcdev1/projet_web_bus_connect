@@ -75,4 +75,40 @@ class DestinationController extends Controller
 
         return redirect()->route('admins.destinations.index')->with('success', 'Destination débloquée avec succès.');
     }
+
+    //Affichage du formulaire d'édition de destination
+    public function edit($id)
+    {
+        $destination = Destination::findOrFail($id);
+        return view('admins.destinations.edit', compact('destination'));
+    }
+
+    //Traitement de la mise à jour de destination
+    public function update(Request $request, $id)
+    {
+        // Validation des données du formulaire
+        $request->validate([
+            'ville_depart' => 'nullable|string|max:255',
+            'ville_arrivee' => 'nullable|string|max:255',
+            'heures_depart' => 'nullable',
+            'heures_arrivee' => 'nullable',
+            'prix' => 'nullable|numeric|min:0',
+            'duree' => 'nullable|integer|min:1|max:24',
+            'description' => 'nullable|string',
+        ]);
+
+        $destination = Destination::findOrFail($id);
+
+        $destination->ville_depart = $request->ville_depart;
+        $destination->ville_arrivee = $request->ville_arrivee;
+        $destination->heures_depart = $request->heures_depart;
+        $destination->heures_arrivee = $request->heures_arrivee;
+        $destination->prix = $request->prix;
+        $destination->duree = $request->duree;
+        $destination->description = $request->description;
+
+        $destination->save();
+
+        return redirect()->route('admins.destinations.index')->with('success', 'Destination modifée avec succès.');
+    }
 }

@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('country_code');
             $table->string('phone');
             $table->enum('role', ['admin', 'superadmin', 'customer'])->default('customer');
-            $table->enum('status', ['active', 'banned'])->default('active');
+            $table->boolean('status')->default(true);
             $table->string('avatar')->nullable();
             $table->string('password');
             $table->rememberToken();
