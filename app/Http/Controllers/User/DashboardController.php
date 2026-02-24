@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\Destination;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -16,7 +17,8 @@ class DashboardController extends Controller
     //Affichage des destinations utilisateur
     public function destinations()
     {
-        return view('users.destinations');
+        $destinations = Destination::latest()->paginate(10);
+        return view('users.destinations', compact('destinations'));
     }
 
     //Affichage de l'historique des réservations utilisateur
@@ -51,4 +53,11 @@ class DashboardController extends Controller
         $request->session()->regenerateToken();
         return redirect()->route('login');
     }
+
+    public function payment()
+    {
+        return view('users.payment');
+    }
+
+    
 }

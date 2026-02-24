@@ -149,6 +149,185 @@
         input:checked + .toggle-slider:before {
             transform: translateX(26px);
         }
+
+        /*Bus*/
+        .active-menu {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border-left: 4px solid #1d4ed8;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bus-card {
+            transition: all 0.2s ease;
+        }
+        
+        .bus-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .badge-active {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge-maintenance {
+            background-color: #fed7aa;
+            color: #92400e;
+        }
+        
+        .badge-inactive {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .tab-button {
+            padding: 12px 24px;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .tab-button:hover {
+            color: #3b82f6;
+            border-bottom-color: #93c5fd;
+        }
+        
+        .tab-button.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+        
+        .form-section {
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .feature-tag {
+            background-color: #f3f4f6;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #374151;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* chauffeur*/
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .active-menu {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border-left: 4px solid #1d4ed8;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .driver-card {
+            transition: all 0.2s ease;
+        }
+        
+        .driver-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .badge-active {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge-on-leave {
+            background-color: #fed7aa;
+            color: #92400e;
+        }
+        
+        .badge-inactive {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .badge-training {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .tab-button {
+            padding: 12px 24px;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .tab-button:hover {
+            color: #3b82f6;
+            border-bottom-color: #93c5fd;
+        }
+        
+        .tab-button.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+        
+        .form-section {
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .driver-avatar {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        }
+        
+        .rating-stars {
+            color: #fbbf24;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 28px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+        }
+        
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 24px;
+            width: 2px;
+            height: calc(100% - 24px);
+            background-color: #e5e7eb;
+        }
+        
+        .timeline-item:last-child:after {
+            display: none;
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -189,6 +368,16 @@
                             <span>Destinations</span>
                         </a>
                         
+                        <a href="{{ route('admins.bus.index') }}" class="flex items-center space-x-3 p-3 rounded-lg active-menu">
+                            <i class="fas fa-bus text-blue-400 w-5"></i>
+                            <span>Gestion des bus</span>
+                        </a>
+
+                        <a href="{{ route('admins.chauffeurs.index') }}" class="flex items-center space-x-3 p-3 rounded-lg active-menu">
+                            <i class="fas fa-user-tie text-blue-400 w-5"></i>
+                            <span>Gestion des chauffeurs</span>
+                        </a>
+
                         <a href="{{ route('admins.reservations') }}" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 transition-colors">
                             <i class="fas fa-ticket-alt text-gray-400 w-5"></i>
                             <span>Réservations</span>
@@ -213,6 +402,14 @@
                             <i class="fas fa-file-invoice-dollar text-gray-400 w-5"></i>
                             <span>Revenus</span>
                         </a>
+                    </div>
+
+                    <div class="mt-10 p-4 bg-gray-800 rounded-lg">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                            <p class="text-sm text-gray-300">Système en ligne</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">24 bus actifs • 8 en maintenance</p>
                     </div>
                 </div>
                 <!--- Déconnexion --->
