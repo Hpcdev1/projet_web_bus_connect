@@ -23,7 +23,28 @@
                                     </div>
                                 </div>
                                 
-                                <form id="busForm" class="space-y-8">
+                                <form  class="space-y-8" action="{{ route('admins.bus.store') }}" method="POST">
+                                    
+                                    @csrf
+                                    <!-- Affichage des erreurs de validation et message de succès-->
+                                    <div class="w-full">
+                                        @if ($errors->any())
+                                            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                                                <strong>Erreur!</strong> Veuillez corriger les erreurs suivantes :
+                                                <ul class="mt-2 list-disc list-inside">
+                                                    @foreach ($errors->all() as $error)
+                                                        <li>{{ $error }}</li>
+                                                    @endforeach
+                                                </ul>
+                                            </div>
+                                        @endif
+                                        @if (session('success'))
+                                            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                                                {{ session('success') }}
+                                            </div>
+                                        @endif
+                                    </div>
+
                                     <!-- Informations générales -->
                                     <div class="form-section pl-4">
                                         <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
@@ -32,264 +53,45 @@
                                         </h3>
                                         
                                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            
                                             <div>
-                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="immatriculation">
-                                                    Immatriculation <span class="text-red-500">*</span>
+                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="modele">
+                                                    Marque <span class="text-red-500">*</span>
                                                 </label>
-                                                <input type="text" id="immatriculation" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="AB-123-CD" required>
+                                                <input type="text" name="marque" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Mercedes-Benz Tourismo" required>
                                             </div>
                                             
                                             <div>
                                                 <label class="block text-gray-700 text-sm font-medium mb-2" for="modele">
                                                     Modèle <span class="text-red-500">*</span>
                                                 </label>
-                                                <input type="text" id="modele" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Mercedes-Benz Tourismo" required>
-                                            </div>
-                                            
-                                            <div>
-                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="marque">
-                                                    Marque <span class="text-red-500">*</span>
-                                                </label>
-                                                <select id="marque" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
-                                                    <option value="">Sélectionner une marque</option>
-                                                    <option value="mercedes">Mercedes-Benz</option>
-                                                    <option value="volvo">Volvo</option>
-                                                    <option value="scania">Scania</option>
-                                                    <option value="man">MAN</option>
-                                                    <option value="iveco">Iveco</option>
-                                                    <option value="setra">Setra</option>
-                                                    <option value="vanhool">Van Hool</option>
-                                                </select>
+                                                <input type="text" name="modele" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Diesel" required>
                                             </div>
                                             
                                             <div>
                                                 <label class="block text-gray-700 text-sm font-medium mb-2" for="annee">
-                                                    Année de fabrication <span class="text-red-500">*</span>
+                                                    Nbres de places <span class="text-red-500">*</span>
                                                 </label>
-                                                <input type="number" id="annee" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="2023" min="2000" max="2024" required>
+                                                <input type="number" name="places" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
                                             </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Capacité et configuration -->
-                                    <div class="form-section pl-4">
-                                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
-                                            <i class="fas fa-chair text-blue-600 mr-2"></i>
-                                            Capacité et configuration
-                                        </h3>
-                                        
-                                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
                                             <div>
-                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="capacite">
-                                                    Capacité totale <span class="text-red-500">*</span>
+                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="annee">
+                                                    Chauffeur a Assigné  <span class="text-red-500">*</span>
                                                 </label>
-                                                <input type="number" id="capacite" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="53" min="20" max="70" required>
-                                            </div>
-                                            
-                                            <div>
-                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="etage">
-                                                    Type
-                                                </label>
-                                                <select id="etage" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                                    <option value="standard">Standard (1 étage)</option>
-                                                    <option value="double">Double étage</option>
+                                                <select name="chauffeur_id" id="" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                                    <option value="">Sélectionnez un chauffeur</option>
+                                                    @foreach($chauffeurs as $chauffeur)
+                                                        <option value="{{ $chauffeur->id }}">{{ $chauffeur->nom }} {{ $chauffeur->prenom }}</option>
+                                                    @endforeach
                                                 </select>
                                             </div>
-                                            
-                                            <div>
-                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="classe">
-                                                    Classe <span class="text-red-500">*</span>
-                                                </label>
-                                                <select id="classe" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
-                                                    <option value="standard">Standard</option>
-                                                    <option value="premium">Premium</option>
-                                                    <option value="vip">VIP</option>
-                                                    <option value="luxury">Luxe</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        
-                                        <div class="mt-6">
-                                            <label class="block text-gray-700 text-sm font-medium mb-3">
-                                                Configuration des sièges
-                                            </label>
-                                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                                                <div>
-                                                    <label class="block text-sm text-gray-600 mb-1">Sièges standards</label>
-                                                    <input type="number" id="siegesStandard" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" value="45" min="0">
-                                                </div>
-                                                <div>
-                                                    <label class="block text-sm text-gray-600 mb-1">Sièges Premium</label>
-                                                    <input type="number" id="siegesPremium" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" value="8" min="0">
-                                                </div>
-                                                <div>
-                                                    <label class="block text-sm text-gray-600 mb-1">Sièges VIP</label>
-                                                    <input type="number" id="siegesVIP" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" value="4" min="0">
-                                                </div>
-                                                <div>
-                                                    <label class="block text-sm text-gray-600 mb-1">Places PMR</label>
-                                                    <input type="number" id="siegesPMR" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" value="2" min="0">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Équipements et services -->
-                                    <div class="form-section pl-4">
-                                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
-                                            <i class="fas fa-concierge-bell text-blue-600 mr-2"></i>
-                                            Équipements et services
-                                        </h3>
-                                        
-                                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="wifi" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" checked>
-                                                <span class="text-gray-700">Wi-Fi</span>
-                                            </label>
-                                            
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="climatisation" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" checked>
-                                                <span class="text-gray-700">Climatisation</span>
-                                            </label>
-                                            
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="toilettes" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" checked>
-                                                <span class="text-gray-700">Toilettes</span>
-                                            </label>
-                                            
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="prises" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" checked>
-                                                <span class="text-gray-700">Prises USB</span>
-                                            </label>
-                                            
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="divertissement" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
-                                                <span class="text-gray-700">Écrans individuels</span>
-                                            </label>
-                                            
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="prise220v" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" checked>
-                                                <span class="text-gray-700">Prise 220V</span>
-                                            </label>
-                                            
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="climatisation_individuelle" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
-                                                <span class="text-gray-700">Climatisation individuelle</span>
-                                            </label>
-                                            
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="lecteur_dvd" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
-                                                <span class="text-gray-700">Lecteur DVD</span>
-                                            </label>
-                                            
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="micro_ondes" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
-                                                <span class="text-gray-700">Micro-ondes</span>
-                                            </label>
-                                            
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="frigo" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
-                                                <span class="text-gray-700">Réfrigérateur</span>
-                                            </label>
-                                            
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="cafe" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
-                                                <span class="text-gray-700">Machine à café</span>
-                                            </label>
-                                            
-                                            <label class="flex items-center space-x-3">
-                                                <input type="checkbox" id="gps" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" checked>
-                                                <span class="text-gray-700">GPS</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Statut et informations supplémentaires -->
-                                    <div class="form-section pl-4">
-                                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
-                                            <i class="fas fa-cog text-blue-600 mr-2"></i>
-                                            Statut et informations
-                                        </h3>
-                                        
-                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                            <div>
-                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="statut">
-                                                    Statut du bus <span class="text-red-500">*</span>
-                                                </label>
-                                                <select id="statut" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
-                                                    <option value="active">Actif - En service</option>
-                                                    <option value="maintenance">En maintenance</option>
-                                                    <option value="inactive">Inactif - Hors service</option>
-                                                </select>
-                                            </div>
-                                            
-                                            <div>
-                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="chauffeur">
-                                                    Chauffeur attitré (optionnel)
-                                                </label>
-                                                <select id="chauffeur" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                                    <option value="">Non assigné</option>
-                                                    <option value="1">Jean Dupont</option>
-                                                    <option value="2">Marie Martin</option>
-                                                    <option value="3">Pierre Bernard</option>
-                                                    <option value="4">Sophie Leroy</option>
-                                                </select>
-                                            </div>
-                                            
-                                            <div class="md:col-span-2">
-                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="notes">
-                                                    Notes supplémentaires
-                                                </label>
-                                                <textarea id="notes" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Informations complémentaires sur le bus..."></textarea>
-                                            </div>
-                                            
-                                            <div>
-                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="date_maintenance">
-                                                    Prochaine maintenance
-                                                </label>
-                                                <input type="date" id="date_maintenance" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                            </div>
-                                            
-                                            <div>
-                                                <label class="block text-gray-700 text-sm font-medium mb-2" for="kilometrage">
-                                                    Kilométrage actuel (km)
-                                                </label>
-                                                <input type="number" id="kilometrage" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="150000" min="0">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Photo du bus -->
-                                    <div class="form-section pl-4">
-                                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
-                                            <i class="fas fa-image text-blue-600 mr-2"></i>
-                                            Photo du bus
-                                        </h3>
-                                        
-                                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
-                                            <div class="mb-4">
-                                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400"></i>
-                                            </div>
-                                            <p class="text-gray-600 mb-2">Glissez-déposez une image ici ou</p>
-                                            <label class="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors cursor-pointer">
-                                                <i class="fas fa-folder-open mr-2"></i>
-                                                Parcourir
-                                                <input type="file" class="hidden" accept="image/*">
-                                            </label>
-                                            <p class="text-xs text-gray-500 mt-2">PNG, JPG, GIF jusqu'à 10 Mo</p>
-                                        </div>
-                                        
-                                        <div id="imagePreview" class="hidden mt-4">
-                                            <p class="text-sm font-medium text-gray-700 mb-2">Aperçu</p>
-                                            <img src="" alt="Aperçu du bus" class="w-full max-w-md h-auto rounded-lg border">
                                         </div>
                                     </div>
                                     
                                     <!-- Boutons d'action -->
                                     <div class="flex justify-end space-x-4 pt-6 border-t">
-                                        <button type="button" id="cancelAddBus" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors">
-                                            Annuler
-                                        </button>
+                                        
                                         <button type="submit" id="saveBusBtn" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center">
                                             <i class="fas fa-save mr-2"></i>
                                             Enregistrer le bus

@@ -59,5 +59,10 @@ class DashboardController extends Controller
         return view('users.payment');
     }
 
+    public function step()
+    {
+        return view('users.step');
+    }
+
     
 }

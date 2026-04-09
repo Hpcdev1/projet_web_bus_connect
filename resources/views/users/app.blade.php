@@ -3,734 +3,777 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tableau de Bord | BusConnect - Votre espace voyageur</title>
+    <title>Tableau de Bord | BusConnect</title>
 
-        <!-- Stylesheets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('/css/style.css') }}">
-
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
     <style>
         :root {
             --primary: #3b82f6;
             --primary-dark: #1d4ed8;
             --secondary: #10b981;
             --accent: #f59e0b;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Poppins', sans-serif;
-            overflow-x: hidden;
-        }
-        
-        h1, h2, h3, h4 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
+            --sidebar-w: 268px;
         }
 
-        .active-tab {
-            background-color: #f0f9ff;
-            color: #0ea5e9;
-            border-left: 4px solid #0ea5e9;
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f4f8;
+            overflow-x: hidden;
         }
-        
-        .card-hover {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        
-        .card-hover:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.5s ease-in-out;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .ticket-gradient {
-            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-        }
-        
-        .ticket-border {
-            border: 2px dashed #d1d5db;
-        }
-        
-        .ticket-perforation {
-            position: relative;
-        }
-        
-        .ticket-perforation:before,
-        .ticket-perforation:after {
-            content: "";
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            background-color: #f9fafb;
-            border-radius: 50%;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-        
-        .ticket-perforation:before {
-            left: -12px;
-            box-shadow: inset 0 0 0 2px #d1d5db;
-        }
-        
-        .ticket-perforation:after {
-            right: -12px;
-            box-shadow: inset 0 0 0 2px #d1d5db;
-        }
-        
-        .pulse-animation {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
-        }
-        
-        /* Animations */
-        .fade-in {
-            animation: fadeIn 0.5s ease-out;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .slide-in-left {
-            animation: slideInLeft 0.3s ease-out;
-        }
-        
-        @keyframes slideInLeft {
-            from { transform: translateX(-10px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        
-        .pulse-animation {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
-            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
-        }
-        
-        /* Dashboard Layout */
-        .dashboard-container {
+
+        h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; font-weight: 800; }
+
+        /* ═══════════════════════════════
+           LAYOUT SHELL
+        ═══════════════════════════════ */
+        #app-shell {
             display: flex;
-            min-height: 100vh;
-        }
-        
-        /* Sidebar Styles */
-        .sidebar {
-            width: 260px;
-            background: white;
-            border-right: 1px solid #e5e7eb;
-            transition: transform 0.3s ease;
-            z-index: 40;
-        }
-        
-        .sidebar-mobile {
-            transform: translateX(-100%);
-            position: fixed;
             height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ═══════════════════════════════
+           SIDEBAR
+        ═══════════════════════════════ */
+        #sidebar {
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            background: #0f172a;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: sticky;
             top: 0;
-            left: 0;
-            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 40;
+            transition: transform .3s cubic-bezier(.4,0,.2,1);
+            scrollbar-width: thin;
+            scrollbar-color: #1e293b transparent;
         }
-        
-        .sidebar-mobile.open {
-            transform: translateX(0);
+        #sidebar::-webkit-scrollbar { width: 3px; }
+        #sidebar::-webkit-scrollbar-thumb { background: #1e293b; }
+
+        /* Mobile : sidebar hors-écran */
+        @media(max-width: 1023px) {
+            #sidebar {
+                position: fixed;
+                left: 0; top: 0;
+                transform: translateX(-100%);
+                box-shadow: 8px 0 32px rgba(0,0,0,.4);
+            }
+            #sidebar.open { transform: translateX(0); }
         }
-        
-        /* Main Content */
-        .main-content {
-            flex: 1;
-            background-color: #f9fafb;
-            min-height: 100vh;
+
+        /* ── Logo ── */
+        .sidebar-logo {
+            padding: 22px 20px 18px;
+            border-bottom: 1px solid #1e293b;
+            flex-shrink: 0;
         }
-        
-        /* Card Styles */
-        .dashboard-card {
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            border: 1px solid #f3f4f6;
+        .logo-icon {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 14px rgba(59,130,246,.4);
         }
-        
-        .dashboard-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+        /* ── Nav ── */
+        .sidebar-nav { padding: 16px 12px; flex: 1; }
+        .nav-section-label {
+            font-size: .6rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: #475569;
+            font-weight: 700;
+            padding: 0 8px;
+            margin: 18px 0 6px;
         }
-        
-        /* Active Tab */
-        .nav-item.active {
-            background-color: #eff6ff;
-            color: var(--primary);
-            border-right: 4px solid var(--primary);
-        }
-        
-        .nav-item.active i {
-            color: var(--primary);
-        }
-        
-        /* Status Badges */
-        .status-active {
-            background-color: #dcfce7;
-            color: #166534;
-        }
-        
-        .status-upcoming {
-            background-color: #fef3c7;
-            color: #92400e;
-        }
-        
-        .status-completed {
-            background-color: #e0e7ff;
-            color: #3730a3;
-        }
-        
-        /* Notification Badge */
-        .notification-badge {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            width: 20px;
-            height: 20px;
-            background-color: #ef4444;
-            color: white;
-            border-radius: 50%;
-            font-size: 12px;
+        .nav-item {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-weight: bold;
+            gap: 11px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: .84rem;
+            font-weight: 500;
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all .18s;
+            margin-bottom: 2px;
+            position: relative;
         }
-        
-        /* Overlay for mobile */
-        .sidebar-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: rgba(0, 0, 0, 0.5);
-            z-index: 30;
-            display: none;
+        .nav-item:hover { background: #1e293b; color: #e2e8f0; }
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(59,130,246,.18), rgba(6,182,212,.1));
+            color: #60a5fa;
+            border: 1px solid rgba(59,130,246,.25);
         }
-        
-        .sidebar-overlay.active {
-            display: block;
+        .nav-item.active .nav-icon { color: #60a5fa; }
+        .nav-icon { width: 18px; text-align: center; flex-shrink: 0; font-size: .9rem; color: #64748b; transition: color .18s; }
+        .nav-badge {
+            margin-left: auto;
+            background: rgba(59,130,246,.2);
+            color: #60a5fa;
+            font-size: .65rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            border: 1px solid rgba(59,130,246,.3);
         }
-        
-        /* Trip Status */
-        .trip-status {
-            height: 6px;
-            border-radius: 3px;
-            background-color: #e5e7eb;
+
+        /* ── Promo banner ── */
+        .promo-banner {
+            margin: 0 12px 16px;
+            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+            border-radius: 14px;
+            padding: 14px;
             position: relative;
             overflow: hidden;
         }
-        
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -20px; right: -20px;
+            width: 80px; height: 80px;
+            background: rgba(255,255,255,.08);
+            border-radius: 50%;
+        }
+
+        /* ── Logout ── */
+        .sidebar-logout { padding: 0 12px 20px; }
+        .btn-logout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(239,68,68,.1);
+            border: 1px solid rgba(239,68,68,.25);
+            color: #f87171;
+            font-size: .84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .18s;
+        }
+        .btn-logout:hover { background: rgba(239,68,68,.2); color: #fca5a5; }
+
+        /* ═══════════════════════════════
+           OVERLAY MOBILE
+        ═══════════════════════════════ */
+        #sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 39;
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+        #sidebar-overlay.open { display: block; }
+
+        /* ═══════════════════════════════
+           CONTENT AREA
+        ═══════════════════════════════ */
+        #content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* ═══════════════════════════════
+           TOPBAR
+        ═══════════════════════════════ */
+        #topbar {
+            background: #fff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 20px;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 1px 8px rgba(0,0,0,.06);
+        }
+
+        /* Search bar */
+        .topbar-search {
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 7px 14px;
+            gap: 8px;
+            transition: all .2s;
+        }
+        .topbar-search:focus-within {
+            border-color: #3b82f6;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(59,130,246,.1);
+        }
+        .topbar-search input {
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: .84rem;
+            color: #374151;
+            width: 180px;
+        }
+        .topbar-search input::placeholder { color: #9ca3af; }
+
+        /* Hamburger */
+        #hamburger-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            border: 1.5px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            cursor: pointer;
+            transition: all .18s;
+            flex-shrink: 0;
+        }
+        #hamburger-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+        #hamburger-btn.open { background: #eff6ff; border-color: #93c5fd; color: #3b82f6; }
+        @media(max-width:1023px) { #hamburger-btn { display: flex; } }
+
+        /* Topbar right actions */
+        .topbar-action {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            border: 1.5px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all .18s;
+            position: relative;
+        }
+        .topbar-action:hover { background: #f1f5f9; color: #3b82f6; border-color: #bfdbfe; }
+
+        .notif-dot {
+            position: absolute;
+            top: 7px; right: 7px;
+            width: 8px; height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+
+        /* Dropdowns */
+        .dropdown {
+            position: absolute;
+            right: 0; top: calc(100% + 10px);
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.06);
+            border: 1px solid #f1f5f9;
+            z-index: 50;
+            animation: dropIn .18s ease;
+        }
+        @keyframes dropIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+
+        /* Profile avatar */
+        .profile-avatar {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: .85rem;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+            transition: border-color .18s;
+            flex-shrink: 0;
+        }
+        .profile-avatar:hover { border-color: #3b82f6; }
+
+        /* ═══════════════════════════════
+           MAIN SCROLL
+        ═══════════════════════════════ */
+        #main-scroll {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+        #main-scroll::-webkit-scrollbar { width: 5px; }
+        #main-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* ═══════════════════════════════
+           PAGE CONTENT WRAPPERS
+        ═══════════════════════════════ */
+        .page-wrapper { padding: 20px 20px 32px; }
+        @media(min-width:640px)  { .page-wrapper { padding: 24px 28px 40px; } }
+        @media(min-width:1280px) { .page-wrapper { padding: 28px 36px 48px; } }
+
+        /* ═══════════════════════════════
+           CARDS
+        ═══════════════════════════════ */
+        .dashboard-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 2px 12px rgba(0,0,0,.05);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(0,0,0,.09);
+        }
+
+        /* ═══════════════════════════════
+           TICKET STYLES
+        ═══════════════════════════════ */
+        .ticket-gradient { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); }
+        .ticket-border { border: 2px dashed #d1d5db; }
+        .ticket-perforation { position: relative; }
+        .ticket-perforation:before, .ticket-perforation:after {
+            content: '';
+            position: absolute;
+            width: 22px; height: 22px;
+            background: #f0f4f8;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: inset 0 0 0 2px #d1d5db;
+        }
+        .ticket-perforation:before { left: -11px; }
+        .ticket-perforation:after  { right: -11px; }
+
+        /* ═══════════════════════════════
+           STATUTS
+        ═══════════════════════════════ */
+        .badge { display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:600; }
+        .badge-active    { background:#dcfce7;color:#166534; }
+        .badge-upcoming  { background:#fef3c7;color:#92400e; }
+        .badge-completed { background:#e0e7ff;color:#3730a3; }
+        .badge-cancelled { background:#fee2e2;color:#991b1b; }
+
+        /* ═══════════════════════════════
+           TRIP PROGRESS BAR
+        ═══════════════════════════════ */
+        .trip-status {
+            height: 5px;
+            border-radius: 3px;
+            background: #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
         .trip-status::after {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            height: 100%;
+            inset: 0;
             width: 75%;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
+            background: linear-gradient(to right, #3b82f6, #10b981);
             border-radius: 3px;
         }
-        
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 10px;
-        }
-        
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 10px;
-        }
-        
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary-dark);
-        }
-        
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .sidebar {
-                transform: translateX(-100%);
-                position: fixed;
-                height: 100vh;
-                top: 0;
-                left: 0;
-                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
-                z-index: 50;
-            }
-            
-            .sidebar.open {
-                transform: translateX(0);
-            }
 
-            
+        /* ═══════════════════════════════
+           ANIMATIONS
+        ═══════════════════════════════ */
+        @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes slideInLeft { from{transform:translateX(-10px);opacity:0} to{transform:translateX(0);opacity:1} }
+        @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(59,130,246,.5)} 70%{box-shadow:0 0 0 10px rgba(59,130,246,0)} 100%{box-shadow:0 0 0 0 rgba(59,130,246,0)} }
+
+        .fade-in  { animation: fadeIn .4s ease; }
+        .slide-in { animation: slideInLeft .3s ease; }
+        .pulse-animation { animation: pulse 2s infinite; }
+
+        /* ═══════════════════════════════
+           TOAST
+        ═══════════════════════════════ */
+        .toast {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(0,0,0,.12);
+            border: 1px solid #e2e8f0;
+            padding: 14px 16px;
+            z-index: 999;
+            max-width: 340px;
+            transform: translateX(120%);
+            opacity: 0;
+            transition: all .3s cubic-bezier(.4,0,.2,1);
+        }
+        .toast.show { transform: translateX(0); opacity: 1; }
+
+        /* ═══════════════════════════════
+           RESPONSIVE TABLE
+        ═══════════════════════════════ */
+        @media(max-width:640px) {
+            .table-scroll { display:block;overflow-x:auto;-webkit-overflow-scrolling:touch; }
+            .hide-sm { display:none!important; }
         }
     </style>
 </head>
-<body class="bg-gray-50">
-    <!-- Dashboard Container -->
-    <div class="dashboard-container">
-        <!-- Sidebar Overlay (Mobile) -->
-        <div class="sidebar-overlay" id="sidebar-overlay"></div>
-        
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar  bg-gray-900 text-white shadow-xl" id="sidebar">
-            <!-- Logo -->
-            <div class="p-6 border-b border-gray-200">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center">
-                        <i class="fas fa-bus text-white text-xl"></i>
+<body>
+
+<!-- ══ OVERLAY MOBILE ══ -->
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- ══ APP SHELL ══ -->
+<div id="app-shell">
+
+    <!-- ════════════════════════════════
+         SIDEBAR
+    ════════════════════════════════ -->
+    <aside id="sidebar">
+
+        <!-- Logo -->
+        <div class="sidebar-logo">
+            <div class="flex items-center gap-3">
+                <div class="logo-icon">
+                    <i class="fas fa-bus text-white" style="font-size:1.1rem;"></i>
+                </div>
+                <div>
+                    <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.15rem;color:#f1f5f9;line-height:1.1;">
+                        Bus<span style="color:#34d399;">Connect</span>
                     </div>
-                    <div>
-                        <h2 class="text-xl font-bold text-gray-900">Bus<span class="text-green-500">Connect</span></h2>
-                        <p class="text-xs text-gray-500">Tableau de bord</p>
-                    </div>
+                    <div style="font-size:.62rem;color:#64748b;margin-top:1px;">Votre espace voyageur</div>
                 </div>
             </div>
-        
-            
-            <!-- Navigation -->
-            <nav class="p-4">
-                <ul class="space-y-2">
-                    <li>
-                        <a href="{{ route('users.index') }}" class="nav-item active flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-50 transition">
-                            <i class="fas fa-home text-gray-500 w-5"></i>
-                            <span class="font-medium">Tableau de bord</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('users.destinations') }}" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:text-gray-900 hover:bg-gray-50 transition">
-                            <i class="fas fa-map-marked-alt text-gray-500 w-5"></i>
-                            <span class="font-medium">Destinations</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('users.historiques') }}" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:text-gray-900 hover:bg-gray-50 transition">
-                            <i class="fas fa-history text-gray-500 w-5"></i>
-                            <span class="font-medium">Historique</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('users.billet') }}" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:text-gray-900 hover:bg-gray-50 transition">
-                            <i class="fas fa-ticket-alt text-gray-500 w-5"></i>
-                            <span class="font-medium">Mes billets</span>
-                            <span class="ml-auto bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">2</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:text-gray-900 hover:bg-gray-50 transition">
-                            <i class="fas fa-user text-gray-500 w-5"></i>
-                            <span class="font-medium">Mon profil</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl hover:text-gray-900 hover:bg-gray-50 transition">
-                            <i class="fas fa-cog text-gray-500 w-5"></i>
-                            <span class="font-medium">Paramètres</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-            
+        </div>
 
-            
-            <!-- Promotion Banner -->
-            <div class="mt-auto mx-4 mb-6">
-                <div class="bg-gradient-to-r from-blue-500 to-green-500 rounded-2xl p-4 text-white">
-                    <div class="flex items-center">
-                        <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mr-3">
-                            <i class="fas fa-gift text-xl"></i>
-                        </div>
-                        <div>
-                            <p class="font-bold">-15% sur votre prochain trajet</p>
-                            <p class="text-sm opacity-90">Code: WELCOME15</p>
-                        </div>
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <p class="nav-section-label">Principal</p>
+
+            <a href="{{ route('users.index') }}" class="nav-item active">
+                <i class="fas fa-home nav-icon"></i>
+                <span>Tableau de bord</span>
+            </a>
+
+            <a href="{{ route('users.destinations') }}" class="nav-item">
+                <i class="fas fa-map-marked-alt nav-icon"></i>
+                <span>Destinations</span>
+            </a>
+
+            <a href="{{ route('users.billet') }}" class="nav-item">
+                <i class="fas fa-ticket-alt nav-icon"></i>
+                <span>Mes billets</span>
+                <span class="nav-badge">2</span>
+            </a>
+
+            <a href="{{ route('users.historiques') }}" class="nav-item">
+                <i class="fas fa-history nav-icon"></i>
+                <span>Historique</span>
+            </a>
+
+            <p class="nav-section-label">Compte</p>
+
+            <a href="#" class="nav-item">
+                <i class="fas fa-user nav-icon"></i>
+                <span>Mon profil</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fas fa-cog nav-icon"></i>
+                <span>Paramètres</span>
+            </a>
+
+        </nav>
+
+
+        <!-- Déconnexion -->
+        <div class="sidebar-logout">
+            <form action="{{ route('users.logout') }}" method="post">
+                @csrf
+                <button type="submit" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Déconnexion</span>
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- ════════════════════════════════
+         CONTENT AREA
+    ════════════════════════════════ -->
+    <div id="content-area">
+
+        <!-- ── TOPBAR ── -->
+        <header id="topbar">
+
+            <!-- Left -->
+            <div class="flex items-center gap-3">
+                <!-- Hamburger -->
+                <button id="hamburger-btn" onclick="toggleSidebar()" aria-label="Menu" aria-expanded="false">
+                    <i class="fas fa-bars" style="font-size:.95rem;pointer-events:none;"></i>
+                </button>
+
+                <!-- Page title -->
+                <div class="hidden sm:block">
+                    <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1rem;color:#1e293b;line-height:1.1;">
+                        Tableau de bord
                     </div>
+                    <div style="font-size:.68rem;color:#94a3b8;margin-top:1px;" id="currentDate"></div>
+                </div>
+
+                <!-- Search — masqué sur très petit écran -->
+                <div class="topbar-search hidden md:flex">
+                    <i class="fas fa-search" style="color:#9ca3af;font-size:.82rem;"></i>
+                    <input type="text" placeholder="Rechercher un trajet...">
                 </div>
             </div>
 
-            <!--- Déconnexion --->
-                <div class="mb-8 mt-auto mx-4">
-                    <div class="space-y-1">
-                        <form action="{{ route('users.logout') }}" method="post">
-                            @csrf
-                            <button class="flex items-center space-x-3 p-3 w-full rounded-lg bg-red-500 hover:bg-red-800">
-                                <i class="fas fa-sign-out-alt text-white w-5"></i>
-                                <span>Déconnexion</span>
-                            </button>
-                        </form>
-                        
-                    </div>
-                </div>
-        </aside>
+            <!-- Right -->
+            <div class="flex items-center gap-2">
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Top Bar -->
-            <header class="sticky top-0 z-30 bg-white border-b border-gray-200 px-6 py-4">
-                <div class="flex justify-between items-center">
-                    <!-- Left: Menu toggle & Search -->
-                    <div class="flex items-center space-x-4">
-                        <button id="menu-toggle" class="lg:hidden text-gray-700">
-                            <i class="fas fa-bars text-xl"></i>
-                        </button>
-                        
-                        <!-- Search -->
-                        <div class="hidden md:flex items-center bg-gray-100 rounded-xl px-4 py-2 w-64">
-                            <i class="fas fa-search text-gray-400 mr-3"></i>
-                            <input type="text" placeholder="Rechercher..." class="bg-transparent outline-none w-full">
-                        </div>
-                    </div>
-                    
-                    <!-- Right: Notifications & Profile -->
-                    <div class="flex items-center space-x-6">
-                        <!-- Notification Bell -->
-                        <div class="relative">
-                            <button id="notification-btn" class="text-gray-700 hover:text-blue-600 transition">
-                                <i class="fas fa-bell text-xl"></i>
-                            </button>
-                            <div class="notification-badge">3</div>
-                            
-                            <!-- Notification Dropdown -->
-                            <div id="notification-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-2xl border border-gray-200 z-50">
-                                <div class="p-4 border-b border-gray-200">
-                                    <h4 class="font-bold text-gray-900">Notifications</h4>
-                                </div>
-                                <div class="max-h-96 overflow-y-auto">
-                                    <!-- Notification 1 -->
-                                    <a href="#" class="flex items-start p-4 hover:bg-gray-50 border-b border-gray-100">
-                                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
-                                            <i class="fas fa-check text-green-600"></i>
-                                        </div>
-                                        <div class="flex-1">
-                                            <p class="font-medium text-gray-900">Réservation confirmée</p>
-                                            <p class="text-sm text-gray-600">Votre trajet pour Yamoussoukro est confirmé</p>
-                                            <p class="text-xs text-gray-500 mt-1">Il y a 2 heures</p>
-                                        </div>
-                                    </a>
-                                    
-                                    <!-- Notification 2 -->
-                                    <a href="#" class="flex items-start p-4 hover:bg-gray-50 border-b border-gray-100">
-                                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
-                                            <i class="fas fa-gift text-blue-600"></i>
-                                        </div>
-                                        <div class="flex-1">
-                                            <p class="font-medium text-gray-900">Promotion spéciale</p>
-                                            <p class="text-sm text-gray-600">-20% sur les trajets vers San-Pédro cette semaine</p>
-                                            <p class="text-xs text-gray-500 mt-1">Il y a 1 jour</p>
-                                        </div>
-                                    </a>
-                                    
-                                    <!-- Notification 3 -->
-                                    <a href="#" class="flex items-start p-4 hover:bg-gray-50">
-                                        <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center mr-3">
-                                            <i class="fas fa-clock text-yellow-600"></i>
-                                        </div>
-                                        <div class="flex-1">
-                                            <p class="font-medium text-gray-900">Rappel de voyage</p>
-                                            <p class="text-sm text-gray-600">Votre bus pour Bouaké part dans 3 heures</p>
-                                            <p class="text-xs text-gray-500 mt-1">Il y a 2 jours</p>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="p-4 border-t border-gray-200 text-center">
-                                    <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">
-                                        Voir toutes les notifications
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Profile Dropdown -->
-                        <div class="relative">
-                            <button id="profile-btn" class="flex items-center space-x-3">
-                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-green-500 flex items-center justify-center">
-                                    <span class="text-white font-bold">MK</span>
-                                </div>
-                                <i class="fas fa-chevron-down text-gray-500 hidden md:block"></i>
-                            </button>
-                            
-                            <!-- Profile Dropdown Menu -->
-                            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-200 z-50">
-                                <div class="p-4 border-b border-gray-200">
-                                    <p class="font-bold text-gray-900">{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}</p>
-                                    <p class="text-sm text-gray-600">{{ auth()->user()->email }}</p>
-                                </div>
-                                <div class="p-2">
-                                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-50 transition">
-                                        <i class="fas fa-user text-gray-500 w-5"></i>
-                                        <span>Mon profil</span>
-                                    </a>
-                                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-50 transition">
-                                        <i class="fas fa-cog text-gray-500 w-5"></i>
-                                        <span>Paramètres</span>
-                                    </a>
-                                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-50 transition">
-                                        <i class="fas fa-question-circle text-gray-500 w-5"></i>
-                                        <span>Aide & Support</span>
-                                    </a>
-                                </div>
-                                <div class="p-2 border-t border-gray-200">
-                                    <button id="logout-btn" class="w-full flex items-center justify-center space-x-2 px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg transition">
-                                        <i class="fas fa-sign-out-alt"></i>
-                                        <span>Déconnexion</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </header>
+                <!-- Search icon mobile -->
+                <button class="topbar-action md:hidden" aria-label="Rechercher">
+                    <i class="fas fa-search" style="font-size:.82rem;"></i>
+                </button>
 
-        <!-- Main Content Area -->
-            @yield('content')  
-        </main>
-    </div>
-
-    <!-- Scripts JavaScript -->
-    <script>
-        // Menu Toggle for Mobile
-        const menuToggle = document.getElementById('menu-toggle');
-        const sidebar = document.getElementById('sidebar');
-        const sidebarOverlay = document.getElementById('sidebar-overlay');
-        
-        menuToggle.addEventListener('click', function() {
-            sidebar.classList.toggle('open');
-            sidebarOverlay.classList.toggle('active');
-        });
-        
-        sidebarOverlay.addEventListener('click', function() {
-            sidebar.classList.remove('open');
-            this.classList.remove('active');
-        });
-        
-        // Close sidebar when clicking a nav link on mobile
-        document.querySelectorAll('.nav-item').forEach(item => {
-            item.addEventListener('click', function() {
-                if (window.innerWidth < 1024) {
-                    sidebar.classList.remove('open');
-                    sidebarOverlay.classList.remove('active');
-                    
-                    // Set active state
-                    document.querySelectorAll('.nav-item').forEach(i => {
-                        i.classList.remove('active');
-                    });
-                    this.classList.add('active');
-                }
-            });
-        });
-        
-        // Notification Dropdown
-        const notificationBtn = document.getElementById('notification-btn');
-        const notificationDropdown = document.getElementById('notification-dropdown');
-        
-        notificationBtn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            notificationDropdown.classList.toggle('hidden');
-            notificationDropdown.classList.toggle('slide-in-left');
-        });
-        
-        // Profile Dropdown
-        const profileBtn = document.getElementById('profile-btn');
-        const profileDropdown = document.getElementById('profile-dropdown');
-        
-        profileBtn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            profileDropdown.classList.toggle('hidden');
-            profileDropdown.classList.toggle('slide-in-left');
-        });
-        
-        // Close dropdowns when clicking outside
-        document.addEventListener('click', function() {
-            notificationDropdown.classList.add('hidden');
-            profileDropdown.classList.add('hidden');
-        });
-        
-        // Prevent dropdowns from closing when clicking inside them
-        notificationDropdown.addEventListener('click', function(e) {
-            e.stopPropagation();
-        });
-        
-        profileDropdown.addEventListener('click', function(e) {
-            e.stopPropagation();
-        });
-        
-        // Logout Button
-        document.getElementById('logout-btn').addEventListener('click', function() {
-            if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
-                // Simulation de déconnexion
-                this.innerHTML = '<div class="loader" style="border-top-color: #ef4444; margin-right: 10px;"></div> Déconnexion...';
-                this.disabled = true;
-                
-                setTimeout(() => {
-                    alert('Déconnexion réussie. Redirection vers la page d\'accueil...');
-                    // Dans une application réelle, ce serait une redirection
-                    // window.location.href = '/';
-                }, 1000);
-            }
-        });
-        
-        // Book Trip Button Animation
-        document.querySelectorAll('button:contains("Rechercher un trajet")').forEach(button => {
-            button.addEventListener('click', function() {
-                // Animation de pulse
-                this.classList.add('pulse-animation');
-                this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Redirection...';
-                
-                setTimeout(() => {
-                    alert('Redirection vers la page de recherche de trajets...');
-                    this.classList.remove('pulse-animation');
-                    this.innerHTML = '<i class="fas fa-search mr-2"></i>Rechercher un trajet';
-                }, 1000);
-            });
-        });
-        
-        // View Ticket Button
-        document.querySelector('button:contains("Voir le billet")').addEventListener('click', function() {
-            // Simulation d'ouverture du billet
-            this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Chargement...';
-            
-            setTimeout(() => {
-                alert('Ouverture du billet QR Code en cours...');
-                this.innerHTML = 'Voir le billet';
-            }, 800);
-        });
-        
-        // Track Trip Button
-        document.querySelector('button:contains("Suivre")').addEventListener('click', function() {
-            // Simulation de suivi GPS
-            this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Localisation...';
-            
-            setTimeout(() => {
-                alert('Ouverture du suivi GPS en temps réel...');
-                this.innerHTML = '<i class="fas fa-map-marker-alt mr-1"></i>Suivre';
-            }, 800);
-        });
-        
-        // Mobile responsiveness
-        function handleResize() {
-            if (window.innerWidth >= 1024) {
-                sidebar.classList.remove('open');
-                sidebarOverlay.classList.remove('active');
-            }
-        }
-        
-        window.addEventListener('resize', handleResize);
-        
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('%c🚍 Tableau de bord BusConnect chargé', 'color: #3b82f6; font-size: 16px; font-weight: bold;');
-            console.log('%cInterface utilisateur prête - Frontend uniquement', 'color: #10b981;');
-            
-            // Simuler une notification toast pour les nouvelles fonctionnalités
-            setTimeout(() => {
-                showToast('Nouveau ! Vous pouvez maintenant suivre votre bus en temps réel.');
-            }, 2000);
-        });
-        
-        // Toast notification
-        function showToast(message) {
-            const toast = document.createElement('div');
-            toast.className = 'fixed bottom-4 right-4 bg-white rounded-xl shadow-2xl p-4 border border-gray-200 z-50 max-w-sm transform translate-x-full opacity-0 transition-all duration-300';
-            toast.innerHTML = `
-                <div class="flex items-start">
-                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
-                        <i class="fas fa-bell text-blue-600"></i>
-                    </div>
-                    <div class="flex-1">
-                        <p class="font-medium text-gray-900">Notification</p>
-                        <p class="text-sm text-gray-700 mt-1">${message}</p>
-                    </div>
-                    <button class="text-gray-400 hover:text-gray-600 ml-2">
-                        <i class="fas fa-times"></i>
+                <!-- Notifications -->
+                <div class="relative">
+                    <button class="topbar-action" id="notif-btn" onclick="toggleDropdown('notif-dd')" aria-label="Notifications">
+                        <i class="fas fa-bell" style="font-size:.88rem;"></i>
+                        <span class="notif-dot"></span>
                     </button>
+                    <div id="notif-dd" class="dropdown hidden" style="width:320px;right:0;">
+                        <div style="padding:14px 16px 10px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;">
+                            <span style="font-weight:700;font-size:.88rem;color:#1e293b;">Notifications</span>
+                            <span style="background:#eff6ff;color:#3b82f6;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:999px;">3 nouvelles</span>
+                        </div>
+                        <div style="max-height:300px;overflow-y:auto;">
+                            <a href="#" class="flex items-start gap-3" style="padding:12px 16px;border-bottom:1px solid #f8fafc;text-decoration:none;transition:background .15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                                <div style="width:36px;height:36px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                    <i class="fas fa-check" style="color:#16a34a;font-size:.8rem;"></i>
+                                </div>
+                                <div>
+                                    <p style="font-size:.82rem;font-weight:600;color:#1e293b;">Réservation confirmée</p>
+                                    <p style="font-size:.75rem;color:#64748b;margin-top:1px;">Votre trajet pour Yamoussoukro est confirmé</p>
+                                    <p style="font-size:.67rem;color:#94a3b8;margin-top:3px;">Il y a 2 heures</p>
+                                </div>
+                            </a>
+                            <a href="#" class="flex items-start gap-3" style="padding:12px 16px;border-bottom:1px solid #f8fafc;text-decoration:none;transition:background .15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                                <div style="width:36px;height:36px;background:#dbeafe;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                    <i class="fas fa-gift" style="color:#3b82f6;font-size:.8rem;"></i>
+                                </div>
+                                <div>
+                                    <p style="font-size:.82rem;font-weight:600;color:#1e293b;">Promotion spéciale</p>
+                                    <p style="font-size:.75rem;color:#64748b;margin-top:1px;">-20% sur les trajets vers San-Pédro</p>
+                                    <p style="font-size:.67rem;color:#94a3b8;margin-top:3px;">Il y a 1 jour</p>
+                                </div>
+                            </a>
+                            <a href="#" class="flex items-start gap-3" style="padding:12px 16px;text-decoration:none;transition:background .15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                                <div style="width:36px;height:36px;background:#fef3c7;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                    <i class="fas fa-clock" style="color:#d97706;font-size:.8rem;"></i>
+                                </div>
+                                <div>
+                                    <p style="font-size:.82rem;font-weight:600;color:#1e293b;">Rappel de voyage</p>
+                                    <p style="font-size:.75rem;color:#64748b;margin-top:1px;">Votre bus pour Bouaké part dans 3 heures</p>
+                                    <p style="font-size:.67rem;color:#94a3b8;margin-top:3px;">Il y a 2 jours</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div style="padding:10px 16px;border-top:1px solid #f1f5f9;text-align:center;">
+                            <a href="#" style="font-size:.78rem;font-weight:600;color:#3b82f6;text-decoration:none;">Voir toutes les notifications</a>
+                        </div>
+                    </div>
                 </div>
-            `;
-            
-            document.body.appendChild(toast);
-            
-            // Animate in
-            setTimeout(() => {
-                toast.style.transform = 'translateX(0)';
-                toast.style.opacity = '1';
-            }, 10);
-            
-            // Close button
-            toast.querySelector('button').addEventListener('click', function() {
-                toast.style.transform = 'translateX(100%)';
-                toast.style.opacity = '0';
-                setTimeout(() => {
-                    document.body.removeChild(toast);
-                }, 300);
-            });
-            
-            // Auto-remove after 5 seconds
-            setTimeout(() => {
-                if (document.body.contains(toast)) {
-                    toast.style.transform = 'translateX(100%)';
-                    toast.style.opacity = '0';
-                    setTimeout(() => {
-                        if (document.body.contains(toast)) {
-                            document.body.removeChild(toast);
-                        }
-                    }, 300);
-                }
-            }, 5000);
-        }
-        
-        // Mark notifications as read
-        document.querySelectorAll('.notification-dropdown a').forEach(notification => {
-            notification.addEventListener('click', function() {
-                // Simuler la marque comme lu
-                const badge = document.querySelector('.notification-badge');
-                let count = parseInt(badge.textContent);
-                if (count > 0) {
-                    count--;
-                    badge.textContent = count;
-                    if (count === 0) {
-                        badge.style.display = 'none';
-                    }
-                }
-            });
-        });
-    </script>
+
+                <!-- Profile -->
+                <div class="relative">
+                    <div class="profile-avatar" id="profile-btn" onclick="toggleDropdown('profile-dd')" role="button" aria-label="Profil">
+                        {{ strtoupper(substr(auth()->user()->first_name ?? 'U', 0, 1)) }}{{ strtoupper(substr(auth()->user()->last_name ?? '', 0, 1)) }}
+                    </div>
+                    <div id="profile-dd" class="dropdown hidden" style="width:240px;">
+                        <div style="padding:14px 16px 12px;border-bottom:1px solid #f1f5f9;">
+                            <div class="flex items-center gap-3">
+                                <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#10b981);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0;">
+                                    {{ strtoupper(substr(auth()->user()->first_name ?? 'U', 0, 1)) }}{{ strtoupper(substr(auth()->user()->last_name ?? '', 0, 1)) }}
+                                </div>
+                                <div style="min-width:0;">
+                                    <p style="font-weight:700;font-size:.84rem;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}</p>
+                                    <p style="font-size:.72rem;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ auth()->user()->email }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="padding:6px 8px;">
+                            <a href="#" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:.82rem;color:#374151;text-decoration:none;transition:background .15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                                <i class="fas fa-user" style="width:16px;color:#94a3b8;font-size:.8rem;"></i> Mon profil
+                            </a>
+                            <a href="#" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:.82rem;color:#374151;text-decoration:none;transition:background .15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                                <i class="fas fa-cog" style="width:16px;color:#94a3b8;font-size:.8rem;"></i> Paramètres
+                            </a>
+                            <a href="#" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:.82rem;color:#374151;text-decoration:none;transition:background .15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                                <i class="fas fa-question-circle" style="width:16px;color:#94a3b8;font-size:.8rem;"></i> Aide & Support
+                            </a>
+                        </div>
+                        <div style="padding:6px 8px;border-top:1px solid #f1f5f9;">
+                            <button onclick="if(confirm('Se déconnecter ?')) window.location.href='{{ route('users.logout') }}'" style="display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:8px;font-size:.82rem;color:#ef4444;background:transparent;border:none;cursor:pointer;transition:background .15s;text-align:left;" onmouseover="this.style.background='#fef2f2'" onmouseout="this.style.background=''">
+                                <i class="fas fa-sign-out-alt" style="width:16px;font-size:.8rem;"></i> Déconnexion
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ── MAIN SCROLLABLE ── -->
+        <div id="main-scroll">
+            <div class="page-wrapper fade-in">
+                @yield('content')
+            </div>
+
+        </div>
+
+    </div><!-- /content-area -->
+</div><!-- /app-shell -->
+
+<!-- ══ TOAST CONTAINER ══ -->
+<div id="toast-container"></div>
+
+<script>
+/* ═══════════════════════════════════════
+   SIDEBAR TOGGLE
+═══════════════════════════════════════ */
+function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebar-overlay').classList.add('open');
+    document.getElementById('hamburger-btn').classList.add('open');
+    document.getElementById('hamburger-btn').setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebar-overlay').classList.remove('open');
+    document.getElementById('hamburger-btn').classList.remove('open');
+    document.getElementById('hamburger-btn').setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+}
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.contains('open') ? closeSidebar() : openSidebar();
+}
+
+// Fermer sidebar sur resize desktop
+window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024) closeSidebar();
+});
+
+// Fermer sidebar quand on clique un nav-item sur mobile
+document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+        if (window.innerWidth < 1024) closeSidebar();
+    });
+});
+
+/* ═══════════════════════════════════════
+   DROPDOWNS
+═══════════════════════════════════════ */
+function toggleDropdown(id) {
+    const dd = document.getElementById(id);
+    const isHidden = dd.classList.contains('hidden');
+
+    // Fermer tous les dropdowns ouverts
+    document.querySelectorAll('.dropdown').forEach(d => d.classList.add('hidden'));
+
+    if (isHidden) dd.classList.remove('hidden');
+}
+
+// Fermer en cliquant hors
+document.addEventListener('click', function(e) {
+    const notifBtn = document.getElementById('notif-btn');
+    const profileBtn = document.getElementById('profile-btn');
+    const notifDd = document.getElementById('notif-dd');
+    const profileDd = document.getElementById('profile-dd');
+    const hamBtn = document.getElementById('hamburger-btn');
+
+    if (notifDd && !notifBtn.contains(e.target) && !notifDd.contains(e.target)) {
+        notifDd.classList.add('hidden');
+    }
+    if (profileDd && !profileBtn.contains(e.target) && !profileDd.contains(e.target)) {
+        profileDd.classList.add('hidden');
+    }
+    // Ne pas fermer la sidebar via ce listener (l'overlay s'en charge)
+});
+
+/* ═══════════════════════════════════════
+   DATE
+═══════════════════════════════════════ */
+function updateDate() {
+    const el = document.getElementById('currentDate');
+    if (el) el.textContent = new Date().toLocaleDateString('fr-FR', {
+        weekday:'long', day:'numeric', month:'long', year:'numeric'
+    });
+}
+updateDate();
+setInterval(updateDate, 60000);
+
+/* ═══════════════════════════════════════
+   NAV ACTIVE AUTO
+═══════════════════════════════════════ */
+document.querySelectorAll('.nav-item').forEach(link => {
+    if (link.href && link.href !== '#' && window.location.href === link.href) {
+        document.querySelectorAll('.nav-item').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+    }
+});
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+function showToast(message, type = 'info') {
+    const colors = { info:'#3b82f6', success:'#10b981', warning:'#f59e0b', danger:'#ef4444' };
+    const icons  = { info:'fa-bell', success:'fa-check-circle', warning:'fa-exclamation-triangle', danger:'fa-times-circle' };
+
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `
+        <div class="flex items-start gap-3">
+            <div style="width:36px;height:36px;border-radius:10px;background:${colors[type]}1a;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fas ${icons[type]}" style="color:${colors[type]};font-size:.9rem;"></i>
+            </div>
+            <div style="flex:1;min-width:0;">
+                <p style="font-size:.82rem;font-weight:600;color:#1e293b;">Notification</p>
+                <p style="font-size:.76rem;color:#64748b;margin-top:2px;">${message}</p>
+            </div>
+            <button onclick="this.closest('.toast').remove()" style="color:#94a3b8;background:none;border:none;cursor:pointer;padding:2px;flex-shrink:0;">
+                <i class="fas fa-times" style="font-size:.8rem;"></i>
+            </button>
+        </div>`;
+
+    document.getElementById('toast-container').appendChild(toast);
+    requestAnimationFrame(() => { requestAnimationFrame(() => toast.classList.add('show')); });
+
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 350);
+    }, 5000);
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(() => showToast('Nouveau ! Suivez votre bus en temps réel.', 'info'), 2000);
+});
+</script>
+
 </body>
 </html>

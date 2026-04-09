@@ -42,6 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/users/billet', [DashboardController::class, 'billet'])->name('users.billet');
     Route::get('/users/profil', [DashboardController::class, 'profil'])->name('users.profil');
     Route::get('/users/settings', [DashboardController::class, 'settings'])->name('users.settings');
+    Route::get('/users/step', [DashboardController::class, 'step'])->name('users.step');
 
     //Payement
     Route::get('/users/step_payment', [PayementController::class, 'step_payment'])->name('users.step_payment');
