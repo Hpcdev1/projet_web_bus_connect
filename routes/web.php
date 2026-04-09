@@ -75,7 +75,8 @@ Route::middleware(['auth', IsAdmin::class])->group(function  () {
 
     //Bus Routes();
     Route::get('/admins/bus/index', [BusController::class, 'index'])->name('admins.bus.index');
-    Route::post('/admins/bus/index', [BusController::class, 'store'])->name('admins.bus.index.store');
+    Route::get('/admins/bus/create', [BusController::class, 'create'])->name('admins.bus.create');
+    Route::post('/admins/bus/store', [BusController::class, 'store'])->name('admins.bus.store');
     Route::delete('/admins/bus/{id}/delete', [BusController::class, 'destroy'])->name('admins.bus.delete');
     Route::patch('/admins/bus/{id}/block', [BusController::class, 'block'])->name('admins.bus.block');
     Route::patch('/admins/bus/{id}/unblock', [BusController::class, 'unblock'])->name('admins.bus.unblock');
@@ -84,7 +85,14 @@ Route::middleware(['auth', IsAdmin::class])->group(function  () {
 
     //Chauffeur Routes();
     Route::get('/admins/chauffeurs/index', [ChauffeurController::class, 'index'])->name('admins.chauffeurs.index');
-    Route::post('/admins/chauffeurs/index', [ChauffeurController::class, 'store'])->name('admins.chauffeurs.index.store');
+    Route::get('/admins/chauffeurs/create', [ChauffeurController::class, 'create'])->name('admins.chauffeurs.create');
+    Route::post('/admins/chauffeurs/store', [ChauffeurController::class, 'store'])->name('admins.chauffeurs.store');
+    Route::delete('/admins/chauffeurs/{id}/delete', [ChauffeurController::class, 'destroy'])->name('admins.chauffeurs.delete');
+    Route::patch('/admins/chauffeurs/{id}/block', [ChauffeurController::class, 'block'])->name('admins.chauffeurs.block');
+    Route::patch('/admins/chauffeurs/{id}/unblock', [ChauffeurController::class, 'unblock'])->name('admins.chauffeurs.unblock');
+    Route::get('/admins/chauffeurs/{id}/edit', [ChauffeurController::class, 'edit'])->name('admins.chauffeurs.edit');
+    Route::put('/admins/chauffeurs/{id}', [ChauffeurController::class, 'update'])->name('admins.chauffeurs.update');
+
 
     //Déconnexion
     Route::post('admins/logout', [AdminDashboardController::class, 'logout'])->name('admins.logout');

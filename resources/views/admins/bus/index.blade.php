@@ -3,38 +3,27 @@
 @section('content')
 
     <!-- Main Content -->
-            <!-- Topbar -->
-            <header class="bg-white shadow-sm p-4 sticky top-0 z-10">
-                <div class="flex justify-between items-center">
-                    <div class="md:hidden">
-                        <button class="p-2 rounded-lg hover:bg-gray-100">
-                            <i class="fas fa-bars text-gray-700"></i>
-                        </button>
-                    </div>
-                    
-                    <div class="flex-1">
-                        <h1 class="text-xl font-bold text-gray-800 md:text-2xl">Gestion des Bus</h1>
-                        <p class="text-gray-600 text-sm mt-1">Gérez votre flotte de bus et leurs caractéristiques</p>
-                    </div>
-                    
-                    <div class="flex items-center space-x-4">
-                        <div class="relative">
-                            <button class="relative p-2 rounded-full hover:bg-gray-100">
-                                <i class="fas fa-bell text-gray-600"></i>
-                                <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-                            </button>
-                        </div>
-                        
-                        <div class="flex items-center space-x-3">
-                            <div class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center">
-                                <span class="text-white font-medium">AD</span>
-                            </div>
-                            <span class="hidden md:inline font-medium">Admin</span>
+    <main class="flex-1 p-4 md:p-6 bg-white rounded-lg">
+            <div class="max-w-7xl mx-auto">
+
+            <div class="flex justify-between mb-6">
+                <div class="bg-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h1 class="text-3xl font-bold">Gestion des Bus</h1>
+                            <p class="text-sm text-gray-500">Liste de tous les bus</p>
                         </div>
                     </div>
                 </div>
-            </header>
-            
+                
+                
+                <div class="bg-white">
+                    <a href="{{ route('admins.bus.create') }}" class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg transition-colors">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Ajouter un bus
+                    </a>
+                </div>
+            </div>
             <!-- Page Content -->
             <main class="flex-1 p-4 md:p-6">
                 <div class="max-w-7xl mx-auto">
