@@ -14,6 +14,16 @@ return [
     |
     */
 
+    'fedapay' => [
+    'secret'      => env('FEDAPAY_API_SECRET'),
+    'environment' => env('FEDAPAY_ENVIRONMENT', 'sandbox'),
+],
+
+'stripe' => [
+    'secret'      => env('STRIPE_SECRET_KEY'),
+    'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+],
+
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],

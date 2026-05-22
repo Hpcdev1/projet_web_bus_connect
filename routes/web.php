@@ -4,10 +4,16 @@ use App\Http\Controllers\Admin\BusController;
 use App\Http\Controllers\Admin\ChauffeurController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DestinationController;
+use App\Http\Controllers\Admin\ReservationController;
+use App\Http\Controllers\Admin\TrajetsController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\User\DashboardController;
 use App\Http\Controllers\User\PayementController;
+use App\Http\Controllers\User\ProfileController;
+use App\Http\Controllers\User\ReservationController as UserReservationController;
+use App\Http\Controllers\User\ReservationsController;
+use App\Http\Controllers\User\StepPaymentController;
 use App\Http\Middleware\IsAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -42,7 +48,37 @@ Route::middleware('auth')->group(function () {
     Route::get('/users/billet', [DashboardController::class, 'billet'])->name('users.billet');
     Route::get('/users/profil', [DashboardController::class, 'profil'])->name('users.profil');
     Route::get('/users/settings', [DashboardController::class, 'settings'])->name('users.settings');
-    Route::get('/users/step', [DashboardController::class, 'step'])->name('users.step');
+    Route::get('/users/essai', [DashboardController::class, 'essai'])->name('users.essai');
+
+    
+    //Profil
+    Route::get('/users/profil', [ProfileController::class, 'index'])->name('profil');
+    Route::put('/users/profil', [ProfileController::class, 'update'])->name('profil.update');
+        
+    // Step-by-step réservation
+    Route::get('/users/step',               [ReservationsController::class, 'step'])->name('users.step');
+    // Enregistrement de la réservation (AJAX POST)
+    Route::post('/users/reservations/store', [ReservationsController::class, 'store'])->name('users.reservations.store');
+
+    // Page billet individuel
+    Route::get('/users/billet/{id}',         [ReservationsController::class, 'billet'])->name('billet');
+    // Liste de tous les billets
+    Route::get('/users/billets', [ReservationsController::class, 'billets'])
+     ->name('users.billets');
+
+    // Routes Fedapay
+Route::get('/fedapay/callback/{reservation}', [ReservationsController::class, 'fedapayCallback'])
+     ->name('fedapay.callback');
+
+Route::post('/fedapay/webhook', [ReservationsController::class, 'fedapayWebhook'])
+     ->name('fedapay.webhook');
+
+     Route::get('/stripe/callback/{reservation}', [ReservationsController::class, 'stripeCallback'])
+     ->name('stripe.callback');
+
+// Webhook (optionnel mais recommandé pour la fiabilité)
+Route::post('/stripe/webhook', [ReservationsController::class, 'stripeWebhook'])
+     ->name('stripe.webhook');
 
     //Payement
     Route::get('/users/step_payment', [PayementController::class, 'step_payment'])->name('users.step_payment');
@@ -94,7 +130,20 @@ Route::middleware(['auth', IsAdmin::class])->group(function  () {
     Route::get('/admins/chauffeurs/{id}/edit', [ChauffeurController::class, 'edit'])->name('admins.chauffeurs.edit');
     Route::put('/admins/chauffeurs/{id}', [ChauffeurController::class, 'update'])->name('admins.chauffeurs.update');
 
+    //Trajets Routes();
+    Route::get('/admins/trajets/index', [TrajetsController::class, 'index'])->name('admins.trajets.index');
+    Route::get('/admins/trajets/create', [TrajetsController::class, 'create'])->name('admins.trajets.create');
+    Route::post('/admins/trajets/store', [TrajetsController::class, 'store'])->name('admins.trajets.store');
+    Route::delete('/admins/trajets/{id}/delete', [TrajetsController::class, 'destroy'])->name('admins.trajets.delete');
+    Route::patch('/admins/trajets/{id}/block', [TrajetsController::class, 'block'])->name('admins.trajets.block');
+    Route::patch('/admins/trajets/{id}/unblock', [TrajetsController::class, 'unblock'])->name('admins.trajets.unblock');
+    Route::get('/admins/trajets/{id}/edit', [TrajetsController::class, 'edit'])->name('admins.trajets.edit');
+    Route::put('/admins/trajets/{id}/update', [TrajetsController::class, 'update'])->name('admins.trajets.update');
+
+    
 
     //Déconnexion
     Route::post('admins/logout', [AdminDashboardController::class, 'logout'])->name('admins.logout');
 });
+
+

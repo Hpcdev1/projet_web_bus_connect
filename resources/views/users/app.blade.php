@@ -470,20 +470,19 @@
                 <span>Destinations</span>
             </a>
 
-            <a href="{{ route('users.billet') }}" class="nav-item">
+            <a href="{{ route('users.billets') }}" class="nav-item">
                 <i class="fas fa-ticket-alt nav-icon"></i>
                 <span>Mes billets</span>
                 <span class="nav-badge">2</span>
             </a>
 
-            <a href="{{ route('users.historiques') }}" class="nav-item">
+            <a href="{{ route('users.step') }}" class="nav-item">
                 <i class="fas fa-history nav-icon"></i>
-                <span>Historique</span>
+                <span>Reserver</span>
             </a>
 
-            <p class="nav-section-label">Compte</p>
 
-            <a href="#" class="nav-item">
+            <a href="{{ route('profil') }}" class="nav-item">
                 <i class="fas fa-user nav-icon"></i>
                 <span>Mon profil</span>
             </a>

@@ -11,7 +11,32 @@ class DashboardController extends Controller
     //Affichage du tableau de bord utilisateur
     public function index()
     {
-        return view('users.index');
+        $user = auth()->user();
+
+        // Statistiques de l'utilisateur
+        $totalReservations = \App\Models\Reservation::where('user_id', $user->id)->count();
+        $activeTickets = \App\Models\Reservation::where('user_id', $user->id)
+                            ->where('statut', 'confirmé')
+                            ->whereHas('trip', function($q) {
+                                $q->where('date_depart', '>=', now()->toDateString());
+                            })->count();
+
+        $completedTrips = \App\Models\Reservation::where('user_id', $user->id)
+                            ->where('statut', 'confirmé')
+                            ->whereHas('trip', function($q) {
+                                $q->where('date_depart', '<', now()->toDateString());
+                            })->count();
+
+        $nextTrip = \App\Models\Reservation::with('trip')
+                        ->where('user_id', $user->id)
+                        ->where('statut', 'confirmé')
+                        ->whereHas('trip', function($q) {
+                            $q->where('date_depart', '>=', now()->toDateString());
+                        })
+                        ->orderBy('created_at', 'desc')
+                        ->first();
+
+        return view('users.index', compact('user', 'totalReservations', 'activeTickets', 'completedTrips', 'nextTrip'));
     }
 
     //Affichage des destinations utilisateur
@@ -39,6 +64,11 @@ class DashboardController extends Controller
         return  view('users.profil');
     }
 
+    public function essai()
+    {
+        return  view('users.essai');
+    }
+
     //Affichage des paramètres utilisateur
     public function settings()
     {
@@ -59,10 +89,6 @@ class DashboardController extends Controller
         return view('users.payment');
     }
 
-    public function step()
-    {
-        return view('users.step');
-    }
 
     
 }

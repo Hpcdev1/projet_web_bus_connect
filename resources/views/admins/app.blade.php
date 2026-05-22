@@ -253,6 +253,10 @@
                 <i class="fas fa-route icon text-gray-400"></i>
                 <span>Destinations</span>
             </a>
+            <a href="{{ route('admins.trajets.index') }}" class="nav-item">
+                <i class="fa-brands fa-avianex icon text-gray-400"></i>
+                <span>Trajets</span>
+            </a>
             <a href="{{ route('admins.chauffeurs.index') }}" class="nav-item">
                 <i class="fas fa-id-card icon text-gray-400"></i>
                 <span>Chauffeurs</span>
